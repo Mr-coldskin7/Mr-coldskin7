@@ -1,0 +1,26 @@
+name: Update recent posts
+
+on:
+  schedule:
+    - cron: "17 1 * * *" # daily, 09:17 Beijing / Hong Kong time
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+      - uses: gautamkrishnar/blog-post-workflow@7d88c6958c21b0d0032567cd37f0eb93f1afce8b # 1.9.8
+        with:
+          feed_list: "https://leesanyee.me/feed.xml"
+          max_post_count: 5
+          tag_post_pre_newline: true
+          retry_count: 3
+          retry_wait_time: 5
+          enable_keepalive: false
+          committer_username: "github-actions[bot]"
+          committer_email: "41898282+github-actions[bot]@users.noreply.github.com"
